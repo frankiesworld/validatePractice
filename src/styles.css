@@ -16,8 +16,8 @@
   gap: 3px;
 }
 
-input {
-  appearance: none;
+input,
+select {
   background-color: rgb(52, 228, 81);
 
   width: 100%;
@@ -28,6 +28,16 @@ input {
   font-size: 90%;
 
   box-sizing: border-box;
+}
+
+#postal::-webkit-inner-spin-button,
+#postal::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+#postal {
+  appearance: textfield;
 }
 
 input:invalid,

@@ -9,7 +9,7 @@
   <body>
     <div class="container">
       <h1>Check yoSelf</h1>
-      <form id="form">
+      <form novalidate id="form">
         <label for="mail">Email</label>
         <input
           novalidate
@@ -22,18 +22,36 @@
         <span class="error" aria-live="polite"></span>
         <label for="country">Country</label>
         <select for="country" id="country" name="country" required>
-          <option value="">Select a country</option>
+          <option value="">Select Country</option>
           <option value="USA">USA</option>
           <option value="Canada">Canada</option>
           <option value="Mexico">Mexico</option>
           <option value="Brazil">Brazil</option>
         </select>
+        <span class="error" aria-live="polite"></span>
         <label for="postal">Postal Code</label>
-        <input type="text" id="postal" name="postal" required />
+        <input
+          type="text"
+          inputmode="numeric"
+          id="postal"
+          name="postal"
+          minlength="5"
+          maxlength="5"
+          required
+        />
+        <span class="error" aria-live="polite"></span>
         <label for="password">Password</label>
-        <input type="password" id="password" name="password" required />
-        <label for="confirm">Confirm Password</label>
-        <input type="password" id="confirm" name="confirm" required />
+        <input
+          type="password"
+          id="password"
+          name="password"
+          minlength="6"
+          required
+        />
+        <span class="error" aria-live="polite"></span>
+        <label for="confirmPass">Confirm Password</label>
+        <input type="password" id="confirmPass" name="confirmPass" required />
+        <span class="error" aria-live="polite"></span>
         <button type="submit">Submit</button>
       </form>
     </div>
