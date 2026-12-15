@@ -5,62 +5,84 @@ const form = document.querySelector("form");
 const email = document.querySelector("#mail");
 const emailError = document.querySelector("#mail + span.error");
 
-email.addEventListener("input", () => {
+function validateEmail() {
   if (email.validity.valid) {
     emailError.textContent = "";
     emailError.className = "error";
   } else {
     showMailError();
   }
-});
+}
+
+email.addEventListener("input", validateEmail);
+email.addEventListener("blur", validateEmail);
 
 const country = document.querySelector("#country");
 const countryError = document.querySelector("#country + span.error");
 
-country.addEventListener("change", () => {
+function validateCountry() {
   if (country.validity.valid) {
     countryError.textContent = "";
     countryError.className = "error";
   } else {
     showCountryError();
   }
-});
+}
+
+country.addEventListener("input", validateCountry);
+country.addEventListener("blur", validateCountry);
 
 const postal = document.querySelector("#postal");
 const postalError = document.querySelector("#postal + span.error");
 
-postal.addEventListener("input", () => {
+function validatePostal() {
   if (postal.validity.valid) {
     postalError.textContent = "";
     postalError.className = "error";
   } else {
     showPostalError();
   }
-});
+}
+
+postal.addEventListener("input", validatePostal);
+postal.addEventListener("blur", validatePostal);
 
 const password = document.querySelector("#password");
 const passwordError = document.querySelector("#password + span.error");
 
-password.addEventListener("input", () => {
+function validatePassword() {
   if (password.validity.valid) {
     passwordError.textContent = "";
     passwordError.className = "error";
   } else {
     showPasswordError();
   }
-});
+  if (confirmPass.value !== "") {
+    validateConfirmPass();
+  }
+}
+password.addEventListener("input", validatePassword);
+password.addEventListener("blur", validatePassword);
 
 const confirmPass = document.querySelector("#confirmPass");
 const confirmPassError = document.querySelector("#confirmPass + span.error");
 
-confirmPass.addEventListener("input", () => {
+function validateConfirmPass() {
+  if (confirmPass.value !== password.value) {
+    confirmPass.setCustomValidity("Password does not match");
+  } else {
+    confirmPass.setCustomValidity("");
+  }
   if (confirmPass.validity.valid && confirmPass.value === password.value) {
     confirmPassError.textContent = "";
     confirmPassError.className = "error";
   } else {
     showConfirmPassError();
   }
-});
+}
+
+confirmPass.addEventListener("input", validateConfirmPass);
+confirmPass.addEventListener("blur", validateConfirmPass);
 
 function showCountryError() {
   if (country.validity.valueMissing) {
@@ -84,7 +106,7 @@ function showPasswordError() {
   } else if (password.validity.tooShort) {
     passwordError.textContent = `Password should be at least ${password.minLength} characters; you entered ${password.value.length}.`;
   }
-  showPasswordError.className = "error active";
+  passwordError.className = "error active";
 }
 
 function showConfirmPassError() {
@@ -121,6 +143,8 @@ form.addEventListener("submit", (event) => {
     confirmPass.value !== password.value
   ) {
     showConfirmPassError();
+  } else {
+    alert("i guess you smart 🙌");
   }
   event.preventDefault();
 });
